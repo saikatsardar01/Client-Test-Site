@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VARA BOUTIQUE — Handpicked Ethnic & Fusion Wear</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            sand: '#F2EDE4',
+            charcoal: '#2C2A29',
+            terracotta: '#A65D57',
+            terracottaDark: '#8C4A45',
+            whatsapp: '#25D366',
+            whatsappDark: '#1EBE5D',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Hide scrollbar for horizontal category pills while maintaining scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth image fade transition inside card carousels */
+    .carousel-img {
+      transition: opacity 0.25s ease-in-out, transform 0.4s ease;
+    }
+
+    /* Subtle pulse on floating WhatsApp button */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35); }
+      50% { box-shadow: 0 12px 30px rgba(37, 211, 102, 0.55); }
+    }
+    .wa-float {
+      animation: softPulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-terracotta/20 selection:text-charcoal">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-terracotta text-white text-center text-xs sm:text-sm py-2 px-4 tracking-wide">
+    ✨ Festive Collection Live • Tap any outfit to order directly on WhatsApp
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-ivory/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Brand Title & Tagline -->
+      <div class="text-center sm:text-left">
+        <a href="#" class="inline-block">
+          <h1 class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-charcoal">
+            VARA BOUTIQUE
+          </h1>
+        </a>
+        <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+          Handpicked Ethnic &amp; Fusion Wear • Direct WhatsApp Ordering
+        </p>
+      </div>
+
+      <!-- Direct Header Chat CTA -->
+      <button
+        type="button"
+        onclick="openWhatsAppModal(null)"
+        class="inline-flex items-center gap-2 bg-white hover:bg-stone-50 text-charcoal border border-stone-300 px-4 py-2 rounded-full text-xs sm:text-sm font-medium shadow-xs transition active:scale-95 cursor-pointer"
+      >
+        <!-- Inline WhatsApp SVG Icon -->
+        <svg class="w-4 h-4 text-whatsapp shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.277c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.16.11-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.297-5.086-4.496-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.313.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.075.125.075.722-.171 1.414z"/>
+        </svg>
+        <span>Chat: +91 98765 43210</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-5 pb-20">
+
+    <!-- Friendly Helper Banner -->
+    <div class="bg-sand/80 border border-stone-200/80 rounded-2xl p-3.5 sm:p-4 mb-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-9 h-9 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 text-base">
+          🛍️
+        </span>
+        <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+          <strong class="font-semibold text-charcoal">How to order:</strong> Swipe photos to inspect details, then tap <span class="font-semibold text-whatsappDark">Order on WhatsApp</span> to confirm your size &amp; delivery.
+        </p>
+      </div>
+      <span id="product-count" class="hidden sm:inline-block text-xs font-medium text-stone-500 bg-white px-3 py-1.5 rounded-full border border-stone-200 shrink-0">
+        6 Outfits
+      </span>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <nav aria-label="Product Categories" class="mb-6">
+      <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Category buttons injected via JS -->
+      </div>
+    </nav>
+
+    <!-- Responsive Product Grid: 2 cols on mobile, 3 on tablet/desktop -->
+    <section
+      id="product-grid"
+      aria-label="Clothing Catalog"
+      class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-3 sm:gap-6"
+    >
+      <!-- Product cards rendered dynamically via JS -->
+    </section>
+  </main>
+
+  <!-- Simple Boutique Footer -->
+  <footer class="bg-white border-t border-stone-200 text-stone-600">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        <!-- Brand Info -->
+        <div>
+          <h2 class="font-serif text-xl font-semibold text-charcoal tracking-wide">VARA BOUTIQUE</h2>
+          <p class="text-sm text-stone-500 mt-2 leading-relaxed">
+            Thoughtfully curated ethnic &amp; contemporary outfits crafted for comfort and everyday elegance. Pan-India shipping available.
+          </p>
+        </div>
+
+        <!-- Store Address & Hours -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-2.5">Visit Our Studio</h3>
+          <p class="text-sm text-stone-500 leading-relaxed">
+            14, Park Street Heritage Lane, Near Ballygunge Phari,<br />
+            Kolkata, West Bengal 700019
+          </p>
+          <p class="text-xs text-stone-500 mt-2">
+            <strong class="text-charcoal">Hours:</strong> Mon – Sat, 11:00 AM – 8:00 PM
+          </p>
+        </div>
+
+        <!-- Social & Direct Inquiry -->
+        <div class="md:text-right">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-charcoal mb-2.5">Connect With Us</h3>
+          <div class="flex md:justify-end items-center gap-3">
+            <!-- Instagram Link -->
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow Vara Boutique on Instagram"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory hover:bg-sand border border-stone-200 text-xs font-medium text-charcoal transition"
+            >
+              <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>@varaboutique</span>
+            </a>
+
+            <!-- WhatsApp Link -->
+            <button
+              type="button"
+              onclick="openWhatsAppModal(null)"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-whatsapp/10 hover:bg-whatsapp/20 text-whatsappDark text-xs font-semibold transition cursor-pointer"
+            >
+              <span>WhatsApp Us</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-stone-100 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-2">
+        <p>© 2026 VARA BOUTIQUE. All rights reserved.</p>
+        <p>Catalog Demo • Instant WhatsApp Checkout</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button (Bottom Right) -->
+  <button
+    type="button"
+    onclick="openWhatsAppModal(null)"
+    aria-label="Chat with Vara Boutique on WhatsApp"
+    class="wa-float fixed bottom-5 right-5 z-40 bg-whatsapp hover:bg-whatsappDark text-white p-3.5 sm:px-4 sm:py-3 rounded-full flex items-center gap-2 transition transform hover:scale-105 active:scale-95 cursor-pointer"
+  >
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.277c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.16.11-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.297-5.086-4.496-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.313.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.075.125.075.722-.171 1.414z"/>
+    </svg>
+    <span class="hidden sm:inline text-sm font-semibold">Ask on WhatsApp</span>
+  </button>
+
+  <!-- Interactive WhatsApp Preview Modal (Great for showing the client how it works!) -->
+  <div
+    id="wa-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wa-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs transition-opacity"
+  >
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-stone-200 transform transition-all">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-whatsapp/15 text-whatsapp flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.277c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.16.11-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.297-5.086-4.496-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.313.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.075.125.075.722-.171 1.414z"/>
+            </svg>
+          </span>
+          <div>
+            <h3 id="wa-modal-title" class="font-semibold text-charcoal text-base">Ready to Send on WhatsApp</h3>
+            <p class="text-xs text-stone-500">To: VARA BOUTIQUE (+91 98765 43210)</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeWhatsAppModal()"
+          aria-label="Close modal"
+          class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Selected Product Preview (if applicable) -->
+      <div id="modal-product-preview" class="mt-4 flex items-center gap-3 bg-ivory p-3 rounded-2xl border border-stone-200/80">
+        <img id="modal-product-img" src="" alt="" class="w-14 h-16 object-cover rounded-xl shrink-0" />
+        <div class="min-w-0">
+          <p id="modal-product-name" class="font-semibold text-sm text-charcoal truncate"></p>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="modal-product-offer" class="text-sm font-bold text-terracotta"></span>
+            <span id="modal-product-actual" class="text-xs text-stone-400 line-through"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-filled Message Bubble -->
+      <div class="mt-4">
+        <label class="block text-xs font-medium text-stone-500 mb-1.5">Pre-filled WhatsApp Message:</label>
+        <div class="bg-[#E7FFDB] border border-[#C6E9B4] rounded-2xl rounded-tl-sm p-3.5 text-sm text-charcoal leading-relaxed shadow-2xs">
+          <p id="modal-message-text" class="whitespace-pre-line"></p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-5 flex flex-col sm:flex-row gap-2.5">
+        <a
+          id="modal-wa-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-md transition active:scale-98"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.277c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.16.11-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.297-5.086-4.496-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.313.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.075.125.075.722-.171 1.414z"/>
+          </svg>
+          <span>Open WhatsApp App</span>
+        </a>
+        <button
+          type="button"
+          onclick="closeWhatsAppModal()"
+          class="px-4 py-3 rounded-xl border border-stone-200 text-stone-600 hover:bg-stone-50 text-sm font-medium transition cursor-pointer"
+        >
+          Keep Browsing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BOUTIQUE CONFIGURATION & PRODUCT CATALOG DATA
+    // Easily editable or replaceable with a Google Sheet CSV fetch later!
+    // Each product supports up to 4 images in the `images` array.
+    // =========================================================================
+    const WHATSAPP_NUMBER = '919876543210'; // Format: CountryCode + 10-digit number (no '+' or spaces)
+
+    const CATEGORIES = ['All', 'Kurti Sets', 'Co-ord Sets', 'Sarees', 'Festive Wear'];
+
+    const PRODUCTS = [
+      {
+        id: 'vb-101',
+        name: 'Gulabi Floral Anarkali Set',
+        category: 'Kurti Sets',
+        actualPrice: 2499,
+        offerPrice: 1850,
+        images: [
+          'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        id: 'vb-102',
+        name: 'Indigo Block-Print Co-ord',
+        category: 'Co-ord Sets',
+        actualPrice: 1999,
+        offerPrice: 1499,
+        images: [
+          'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        id: 'vb-103',
+        name: 'Mustard Zari Silk Kurta Set',
+        category: 'Festive Wear',
+        actualPrice: 2899,
+        offerPrice: 2100,
+        images: [
+          'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1610030469668-8e9f641aaf27?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        id: 'vb-104',
+        name: 'Olive Linen A-Line Dress',
+        category: 'Co-ord Sets',
+        actualPrice: 2150,
+        offerPrice: 1650,
+        images: [
+          'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1502716119720-b23a93e5fe1b?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        id: 'vb-105',
+        name: 'Crimson Banarasi Silk Saree',
+        category: 'Sarees',
+        actualPrice: 4500,
+        offerPrice: 3299,
+        images: [
+          'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80'
+        ]
+      },
+      {
+        id: 'vb-106',
+        name: 'Ivory Chikankari Palazzo Set',
+        category: 'Kurti Sets',
+        actualPrice: 2599,
+        offerPrice: 1950,
+        images: [
+          'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80',
+          'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80'
+        ]
+      }
+    ];
+
+    // State management
+    let activeCategory = 'All';
+    const activeSlideIndex = {}; // Tracks current image index (0..3) per product ID
+    PRODUCTS.forEach((p) => { activeSlideIndex[p.id] = 0; });
+
+    // Format Indian Rupee cleanly
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    // Calculate discount percentage badge
+    function getDiscountPercent(actual, offer) {
+      if (!actual || actual <= offer) return 0;
+      return Math.round(((actual - offer) / actual) * 100);
+    }
+
+    // Render Category Filter Pills
+    function renderCategories() {
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map((cat) => {
+        const isSelected = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition cursor-pointer ${
+              isSelected
+                ? 'bg-terracotta text-white shadow-sm'
+                : 'bg-white text-stone-600 hover:bg-sand border border-stone-200'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(category) {
+      activeCategory = category;
+      renderCategories();
+      renderProducts();
+    }
+
+    // Render Product Grid
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const countBadge = document.getElementById('product-count');
+
+      const filtered = activeCategory === 'All'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Outfit' : 'Outfits'}`;
+
+      grid.innerHTML = filtered.map((product) => {
+        const currentIdx = activeSlideIndex[product.id] || 0;
+        const images = product.images.slice(0, 4); // Enforce <= 4 images
+        const discount = getDiscountPercent(product.actualPrice, product.offerPrice);
+
+        return `
+          <article
+            class="bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col"
+          >
+            <!-- Image Carousel Container (3:4 Portrait Aspect Ratio) -->
+            <div
+              class="relative aspect-[3/4] bg-sand overflow-hidden group select-none"
+              ontouchstart="handleTouchStart(event, '${product.id}')"
+              ontouchend="handleTouchEnd(event, '${product.id}', ${images.length})"
+            >
+              <!-- Active Product Image -->
+              <img
+                id="img-${product.id}"
+                src="${images[currentIdx]}"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x800/F2EDE4/2C2A29?text=Vara+Boutique'"
+                class="carousel-img w-full h-full object-cover object-center group-hover:scale-[1.03]"
+              />
+
+              <!-- Discount % Pill Badge -->
+              ${discount > 0 ? `
+                <span class="absolute top-2.5 left-2.5 bg-terracotta text-white text-[10px] sm:text-xs font-semibold px-2.5 py-1 rounded-full shadow-xs">
+                  ${discount}% OFF
+                </span>
+              ` : ''}
+
+              <!-- Image Counter Badge (e.g., 1/3) -->
+              ${images.length > 1 ? `
+                <span
+                  id="counter-${product.id}"
+                  class="absolute top-2.5 right-2.5 bg-charcoal/65 backdrop-blur-xs text-white text-[10px] font-medium px-2 py-0.5 rounded-full"
+                >
+                  ${currentIdx + 1}/${images.length}
+                </span>
+
+                <!-- Left / Right Carousel Arrows -->
+                <button
+                  type="button"
+                  onclick="changeSlide('${product.id}', -1, ${images.length})"
+                  aria-label="Previous photo"
+                  class="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-white text-charcoal shadow-sm flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="changeSlide('${product.id}', 1, ${images.length})"
+                  aria-label="Next photo"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-white text-charcoal shadow-sm flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+
+                <!-- Bottom Dot Indicators -->
+                <div id="dots-${product.id}" class="absolute bottom-2.5 inset-x-0 flex items-center justify-center gap-1.5">
+                  ${images.map((_, idx) => `
+                    <button
+                      type="button"
+                      onclick="goToSlide('${product.id}', ${idx})"
+                      aria-label="View image ${idx + 1}"
+                      class="h-1.5 rounded-full transition-all cursor-pointer ${
+                        idx === currentIdx ? 'w-4 bg-white shadow-xs' : 'w-1.5 bg-white/60 hover:bg-white/90'
+                      }"
+                    ></button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Details -->
+            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <!-- Product Name -->
+                <h2 class="font-medium text-charcoal text-sm sm:text-base leading-snug line-clamp-2">
+                  ${product.name}
+                </h2>
+
+                <!-- Pricing Row: Offer Price + Crossed-out Actual Price -->
+                <div class="mt-1.5 flex items-baseline gap-2 flex-wrap">
+                  <span class="text-base sm:text-lg font-bold text-charcoal">
+                    ${formatINR(product.offerPrice)}
+                  </span>
+                  ${product.actualPrice > product.offerPrice ? `
+                    <span class="text-xs sm:text-sm text-stone-400 line-through">
+                      ${formatINR(product.actualPrice)}
+                    </span>
+                  ` : ''}
+                </div>
+              </div>
+
+              <!-- Full-Width WhatsApp Order Button -->
+              <button
+                type="button"
+                onclick="openWhatsAppModal('${product.id}')"
+                class="mt-3.5 w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-whatsapp hover:bg-whatsappDark text-white font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-xs transition active:scale-[0.98] cursor-pointer"
+              >
+                <!-- Inline WhatsApp SVG Icon -->
+                <svg class="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.188-1.359a9.926 9.926 0 0 0 4.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.914 9.914 0 0 0 19.082 4.92 9.903 9.903 0 0 0 12.031 2zm5.82 14.277c-.246.691-1.434 1.32-1.988 1.402-.512.078-1.16.11-1.871-.117-.434-.137-.988-.32-1.699-.629-2.988-1.289-4.938-4.297-5.086-4.496-.148-.199-1.215-1.617-1.215-3.086 0-1.469.77-2.191 1.043-2.488.273-.297.598-.371.797-.371.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.063.918 2.211.074.148.125.324.023.523-.098.199-.148.324-.297.496-.148.176-.313.391-.445.523-.148.148-.305.309-.133.605.176.297.777 1.281 1.668 2.074 1.145 1.02 2.113 1.336 2.41 1.484.297.148.473.125.648-.074.176-.199.746-.871.945-1.168.199-.297.398-.246.672-.148.273.098 1.742.82 2.039.969.297.148.496.223.57.348.075.125.075.722-.171 1.414z"/>
+                </svg>
+                <span>Order on WhatsApp</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Carousel Navigation Logic
+    function changeSlide(productId, direction, totalSlides) {
+      const current = activeSlideIndex[productId] || 0;
+      const next = (current + direction + totalSlides) % totalSlides;
+      goToSlide(productId, next);
+    }
+
+    function goToSlide(productId, slideIndex) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const images = product.images.slice(0, 4);
+      activeSlideIndex[productId] = slideIndex;
+
+      // Update image src smoothly
+      const imgEl = document.getElementById(`img-${productId}`);
+      if (imgEl) {
+        imgEl.style.opacity = '0.6';
+        setTimeout(() => {
+          imgEl.src = images[slideIndex];
+          imgEl.style.opacity = '1';
+        }, 100);
+      }
+
+      // Update counter badge
+      const counterEl = document.getElementById(`counter-${productId}`);
+      if (counterEl) {
+        counterEl.textContent = `${slideIndex + 1}/${images.length}`;
+      }
+
+      // Update indicator dots
+      const dotsEl = document.getElementById(`dots-${productId}`);
+      if (dotsEl) {
+        dotsEl.innerHTML = images.map((_, idx) => `
+          <button
+            type="button"
+            onclick="goToSlide('${productId}', ${idx})"
+            aria-label="View image ${idx + 1}"
+            class="h-1.5 rounded-full transition-all cursor-pointer ${
+              idx === slideIndex ? 'w-4 bg-white shadow-xs' : 'w-1.5 bg-white/60 hover:bg-white/90'
+            }"
+          ></button>
+        `).join('');
+      }
+    }
+
+    // Mobile Touch Swipe Support for Product Image Carousels
+    let touchStartX = 0;
+    function handleTouchStart(e, productId) {
+      touchStartX = e.changedTouches[0].screenX;
+    }
+
+    function handleTouchEnd(e, productId, totalSlides) {
+      if (totalSlides <= 1) return;
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 35) {
+        changeSlide(productId, diff > 0 ? 1 : -1, totalSlides);
+      }
+    }
+
+    // =========================================================================
+    // WHATSAPP PRE-FILLED MESSAGE MODAL & DIRECT LINK GENERATOR
+    // =========================================================================
+    function openWhatsAppModal(productId) {
+      const modal = document.getElementById('wa-modal');
+      const productPreview = document.getElementById('modal-product-preview');
+      const messageTextEl = document.getElementById('modal-message-text');
+      const waLinkEl = document.getElementById('modal-wa-link');
+
+      let message = '';
+
+      if (productId) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        const currentImg = product.images[activeSlideIndex[product.id] || 0];
+
+        document.getElementById('modal-product-img').src = currentImg;
+        document.getElementById('modal-product-name').textContent = product.name;
+        document.getElementById('modal-product-offer').textContent = formatINR(product.offerPrice);
+        document.getElementById('modal-product-actual').textContent =
+          product.actualPrice > product.offerPrice ? formatINR(product.actualPrice) : '';
+
+        productPreview.classList.remove('hidden');
+
+        message = `Hi Vara Boutique! I'm interested in *${product.name}* (Offer Price: ${formatINR(product.offerPrice)}). Please share available sizes & more details.`;
+      } else {
+        productPreview.classList.add('hidden');
+        message = `Hi Vara Boutique! I was browsing your online catalog and would like to inquire about your latest collection.`;
+      }
+
+      messageTextEl.textContent = message;
+      waLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWhatsAppModal() {
+      const modal = document.getElementById('wa-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('wa-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'wa-modal') closeWhatsAppModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeWhatsAppModal();
+    });
+
+    // Initialize Page
+    renderCategories();
+    renderProducts();
+  </script>
+</body>
+</html>
